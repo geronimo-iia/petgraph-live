@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] — [Unreleased]
+
+### Changed
+
+- **zstd** upgraded 0.14.4 → 0.14.5. Lockfile-only update; no API changes.
+
+### Security
+
+- **anyhow** upgraded 1.0.102 → 1.0.105 (RUSTSEC-2026-0190: unsoundness in `Error::downcast_mut()`); **rustix** upgraded 1.1.4 → 1.1.6 (RUSTSEC-2026-0486: uninitialized bytes in xattr with zero-length buffer). Lockfile-only updates; no API changes.
+
 ## [0.5.0] — 2026-07-23
 
 ### Breaking
