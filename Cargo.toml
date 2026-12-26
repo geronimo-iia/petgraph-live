@@ -2,11 +2,10 @@
 name = "petgraph-live"
 version = "0.5.1"
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.100"
 description = "Generic generation-keyed graph cache, disk snapshot, and graph algorithms for petgraph 0.8"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/geronimo-iia/petgraph-live"
-homepage = "https://github.com/geronimo-iia/petgraph-live"
 documentation = "https://docs.rs/petgraph-live"
 readme = "README.md"
 keywords = ["petgraph", "graph", "cache", "algorithms", "snapshot"]
@@ -36,7 +35,6 @@ lz4_flex   = { version = "0.14", optional = true }
 
 [dev-dependencies]
 tempfile = "3"
-filetime = "0.2"
 criterion = { version = "0.8", features = ["html_reports"] }
 
 [[bench]]

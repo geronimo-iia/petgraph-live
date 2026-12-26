@@ -106,7 +106,7 @@ fn test_error_legacy_format_partial_eq() {
 fn test_rotation_keep_3() {
     use petgraph_live::snapshot::rotation::{keep_n, list_snapshot_files};
     use std::{
-        fs,
+        fs::{self, File, FileTimes},
         time::{Duration, SystemTime},
     };
     let dir = tempfile::tempdir().unwrap();
@@ -115,7 +115,12 @@ fn test_rotation_keep_3() {
         let path = dir.path().join(&fname);
         fs::write(&path, b"data").unwrap();
         let mtime = SystemTime::UNIX_EPOCH + Duration::from_secs(i * 1000);
-        filetime::set_file_mtime(&path, filetime::FileTime::from_system_time(mtime)).unwrap();
+        File::options()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_times(FileTimes::new().set_modified(mtime))
+            .unwrap();
     }
     let files = list_snapshot_files(dir.path(), "mygraph").unwrap();
     assert_eq!(files.len(), 5);
